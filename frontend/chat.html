@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Abstract Chatterboxes</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="chat">
+
+
+<header>
+
+
+<h2>
+⚡ Abstract Chatterboxes
+</h2>
+
+
+
+<div class="profile">
+
+
+<img id="my-avatar"
+class="avatar"
+src="images/default.png">
+
+
+<div>
+
+<b id="user"></b>
+
+<br>
+
+
+<input 
+type="file"
+id="avatar-file"
+accept="image/*"
+hidden>
+
+
+<button onclick="chooseAvatar()">
+Change PFP
+</button>
+
+
+</div>
+
+
+</div>
+
+
+</header>
+
+
+
+<div id="messages"></div>
+
+
+
+<div class="input-area">
+
+
+<input
+id="message"
+placeholder="Type a message...">
+
+
+<button onclick="sendMessage()">
+Send
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<script src="js/chat.js"></script>
+
+
+</body>
+
+</html>

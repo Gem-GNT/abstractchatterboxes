@@ -1,42 +1,60 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from database import initialize
-from config import *
-from routes.users import router as user_router
+from routes import auth
+from routes import uploads
+from websocket import websocket_handler
+
 
 app = FastAPI(
-    title=APP_NAME,
-    version=VERSION
+    title="Abstract Chatterboxes",
+    version="0.4.0"
 )
 
-# Initialize the SQLite database
-initialize()
 
-# Allow requests from the frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # We'll restrict this later
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Register the user routes
-app.include_router(user_router)
+
+initialize()
+
+
+app.include_router(auth.router)
+
+app.include_router(
+    uploads.router
+)
+
+
+app.mount(
+    "/pfps",
+    StaticFiles(directory="pfps"),
+    name="pfps"
+)
+
 
 
 @app.get("/")
 def home():
+
     return {
-        "name": APP_NAME,
+        "name": "Abstract Chatterboxes",
         "status": "online",
-        "version": VERSION
+        "version": "0.4.0"
     }
 
 
-@app.get("/ping")
-def ping():
-    return {
-        "response": "pong"
-    }
+
+@app.websocket("/ws")
+async def websocket_endpoint(
+    websocket: WebSocket
+):
+
+    await websocket_handler(websocket)

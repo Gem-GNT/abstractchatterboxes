@@ -1,81 +1,192 @@
-body{
+body {
 
-    background:#0D0D0D;
+    margin:0;
+    background:#0b0b0b;
     color:white;
+    font-family:Arial,sans-serif;
 
-    font-family:Arial;
+}
+
+
+
+.chat {
+
+    width:90%;
+    max-width:900px;
+
+    margin:30px auto;
+
+    background:#151515;
+
+    border-radius:16px;
+
+    padding:20px;
+
+}
+
+
+
+header {
 
     display:flex;
 
-    justify-content:center;
+    justify-content:space-between;
 
     align-items:center;
 
-    height:100vh;
+    border-bottom:1px solid #333;
+
+    padding-bottom:15px;
 
 }
 
-.container{
 
-    background:#1A1A1A;
 
-    padding:30px;
+#messages {
 
-    border-radius:15px;
+    height:500px;
 
-    width:320px;
+    overflow-y:auto;
 
-    text-align:center;
+    padding:15px;
 
 }
 
-input{
 
-    width:100%;
 
-    padding:10px;
+.message {
 
-    margin:10px 0;
+    display:flex;
 
-    background:#262626;
+    align-items:flex-start;
+
+    gap:12px;
+
+    background:#222;
+
+    padding:12px;
+
+    margin-bottom:12px;
+
+    border-radius:14px;
+
+}
+
+
+
+.avatar {
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    flex-shrink:0;
+
+}
+
+
+
+.message-content {
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+
+.message-time {
+
+    color:#888;
+
+    font-size:12px;
+
+    margin-top:4px;
+
+}
+
+
+
+.input-area {
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+input {
+
+    flex:1;
+
+    background:#111;
+
+    color:white;
+
+    border:1px solid #333;
+
+    padding:12px;
+
+    border-radius:10px;
+
+}
+
+
+
+button {
+
+    background:#008cff;
 
     color:white;
 
     border:none;
 
-    border-radius:8px;
+    padding:12px 20px;
 
-    box-sizing:border-box;
-
-}
-
-button{
-
-    width:100%;
-
-    padding:12px;
-
-    background:#00B7FF;
-
-    color:black;
-
-    font-weight:bold;
-
-    border:none;
-
-    border-radius:8px;
+    border-radius:10px;
 
     cursor:pointer;
 
 }
 
-button:hover{
 
-    background:#33CCFF;
+
+button:hover {
+
+    background:#33ccff;
 
 }
-#status{
-    margin-top:15px;
-    font-weight:bold;
-    min-height:24px;
+.profile {
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+
+.profile .avatar {
+
+    width:55px;
+
+    height:55px;
+
+}
+
+
+.profile button {
+
+    padding:6px 10px;
+
+    font-size:12px;
+
 }

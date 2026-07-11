@@ -1,27 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abstract Chatterboxes</title>
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<div class="container">
+<div class="card">
 
     <h1>⚡ Abstract Chatterboxes</h1>
 
-    <p>Create your account</p>
+    <input id="displayName" placeholder="Display Name">
 
-    <input
-        id="displayName"
-        placeholder="Display Name">
+    <input id="username" placeholder="Username">
 
-    <input
-        id="username"
-        placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
 
     <button onclick="register()">
         Create Account
@@ -29,9 +25,16 @@
 
     <p id="status"></p>
 
+    <p>
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
 </div>
 
-<script src="app.js"></script>
+
+<script src="js/register.js"></script>
 
 </body>
+
 </html>
