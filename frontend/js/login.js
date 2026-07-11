@@ -1,3 +1,5 @@
+const API = "https://comments-articles-zope-upper.trycloudflare.com";
+
 async function login(){
 
     const username =
@@ -9,7 +11,6 @@ async function login(){
     const status =
     document.getElementById("status");
 
-
     if(!username || !password){
 
         status.style.color="#ff5555";
@@ -18,14 +19,12 @@ async function login(){
 
     }
 
-
     status.innerHTML="⏳ Logging in...";
-
 
     try{
 
         const response = await fetch(
-            "http://192.168.1.85:8000/login",
+            API + "/login",
             {
                 method:"POST",
 
@@ -40,26 +39,16 @@ async function login(){
             }
         );
 
-
         const data = await response.json();
-
 
         if(response.ok){
 
-            localStorage.setItem(
-                "username",
-                data.username
-            );
-
-            localStorage.setItem(
-                "display_name",
-                data.display_name
-            );
-
+            localStorage.setItem("username", data.username);
+            localStorage.setItem("display_name", data.display_name);
+            localStorage.setItem("avatar", data.avatar);
 
             status.style.color="#00ff88";
             status.innerHTML="✅ Login successful";
-
 
             setTimeout(()=>{
 
@@ -67,14 +56,12 @@ async function login(){
 
             },1000);
 
-
         }else{
 
             status.style.color="#ff5555";
             status.innerHTML="❌ "+data.detail;
 
         }
-
 
     }catch(error){
 
